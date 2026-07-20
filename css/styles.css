@@ -1,0 +1,526 @@
+/* ═══════════════════════════════════════════
+   PORTAFOLIO ESPACIAL (inmersivo 3D)
+   El fondo es una escena Three.js por la que la
+   cámara viaja al hacer scroll; el contenido HTML
+   flota encima en paneles de vidrio.
+   Mobile-first: base para móvil, media queries amplían.
+   ═══════════════════════════════════════════ */
+
+/* Paleta monocromática heredada del portafolio original (mylading):
+   #0E0E0E fondo · #141414 tarjetas · #1E1E1E bordes · #FFFFFF texto · #F4F2EE/#D8D4CC crema */
+:root {
+  --bg: #0e0e0e;
+  --text: #ffffff;
+  --text-dim: #a3a3a3;
+  --accent: #ffffff;
+  --accent-2: #d8d4cc;
+  --glass-bg: rgba(20, 20, 20, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --radius: 20px;
+  --nav-h: 64px;
+
+  /* Tipografía fluida */
+  --fs-hero: clamp(1.9rem, 6.5vw, 4rem);
+  --fs-title: clamp(1.5rem, 4.5vw, 2.4rem);
+  --fs-body: clamp(0.95rem, 2.5vw, 1.05rem);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(ellipse at 50% 0%, #1a1a1a 0%, var(--bg) 60%);
+  color: var(--text);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── Escena 3D de fondo ── */
+#scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ── Barra de progreso del viaje ── */
+.progress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  z-index: 200;
+  background: rgba(255, 255, 255, 0.05);
+}
+.progress__bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transition: width 0.1s linear;
+}
+
+/* ── Navegación ── */
+.nav {
+  position: fixed;
+  top: 3px; left: 0; right: 0;
+  z-index: 100;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 clamp(1rem, 4vw, 3rem);
+  background: rgba(10, 10, 20, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.nav__logo {
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  color: var(--text);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.nav__logo-img {
+  height: 38px;
+  width: 38px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+/* Los acentos cambian de color según la sección activa (los actualiza script.js);
+   la transición hace que el cambio sea un fundido suave */
+.accent { color: var(--accent); transition: color 0.8s ease; }
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2rem);
+}
+.nav__links a {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+.nav__links a:hover { color: var(--text); }
+
+/* Botón hamburguesa (solo móvil) */
+.nav__toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+.nav__toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+.nav__toggle.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav__toggle.open span:nth-child(2) { opacity: 0; }
+.nav__toggle.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ── Botones ── */
+.btn {
+  display: inline-block;
+  padding: 0.7em 1.6em;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.btn--primary {
+  background: var(--text);
+  color: #0e0e0e;
+  box-shadow: 0 4px 24px rgba(255, 255, 255, 0.18);
+}
+.btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(255, 255, 255, 0.3);
+}
+.btn--ghost {
+  border: 1px solid var(--glass-border);
+  color: var(--text);
+  background: var(--glass-bg);
+}
+.btn--ghost:hover { background: rgba(255, 255, 255, 0.08); }
+.btn--small { padding: 0.45em 1.2em; background: var(--accent); color: #0e0e0e !important; }
+.btn--big {
+  font-size: clamp(0.9rem, 3.5vw, 1.15rem);
+  padding: 0.9em 1.8em;
+  word-break: break-all; /* el email no debe desbordar en móviles estrechos */
+}
+
+/* ── Paneles: cada sección es una "parada" del viaje ── */
+.panel {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--nav-h) + 2rem) clamp(1.25rem, 5vw, 3rem) 3rem;
+}
+
+.panel__content {
+  width: 100%;
+  max-width: 620px;
+  text-align: center;
+}
+.panel__content--wide { max-width: 1100px; }
+
+/* ── Textos ── */
+.eyebrow {
+  color: var(--accent-2);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.78rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  transition: color 0.8s ease;
+}
+
+.hero__title {
+  font-size: var(--fs-hero);
+  font-weight: 700;
+  line-height: 1.12;
+  margin-bottom: 1rem;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #ffffff, #d8d4cc, #7a7a74);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero__subtitle {
+  color: var(--text-dim);
+  max-width: 32rem;
+  margin: 0 auto 2rem;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.hero__badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+}
+.badge {
+  font-size: 0.78rem;
+  padding: 0.35em 1em;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-dim);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.hero__hint {
+  margin-top: 3rem;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  animation: bob 2.2s ease-in-out infinite;
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); opacity: 0.7; }
+  50% { transform: translateY(6px); opacity: 1; }
+}
+
+.section__head { margin-bottom: clamp(2rem, 6vw, 3.5rem); }
+.section__title { font-size: var(--fs-title); font-weight: 700; }
+
+.about { max-width: 640px; margin: 0 auto 3rem; }
+.about__text {
+  color: var(--text-dim);
+  margin-top: 1.25rem;
+  text-align: center;
+}
+.about__quote {
+  margin: 2rem auto 0;
+  font-size: clamp(1.1rem, 3.5vw, 1.4rem);
+  font-style: italic;
+  font-weight: 500;
+  color: var(--text);
+  border-left: 3px solid var(--accent);
+  padding-left: 1rem;
+  max-width: 28rem;
+  text-align: left;
+  transition: border-color 0.8s ease;
+}
+
+.contact__text { color: var(--text-dim); margin: 0.75rem 0 2rem; }
+.contact__socials {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.contact__socials a {
+  color: var(--text-dim);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+}
+.contact__socials a:hover { color: var(--text); border-color: var(--accent); }
+
+/* ── Sección "Dónde operamos" (globo 3D) ── */
+.panel--globe { cursor: grab; }
+.panel--globe.grabbing { cursor: grabbing; }
+.panel--globe .panel__content {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100svh - var(--nav-h) - 5rem);
+}
+.globe__hint {
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  margin-top: 0.75rem;
+}
+/* Hueco central: deja ver el globo que flota en la escena de fondo */
+.globe__spacer { flex: 1; min-height: 32svh; }
+.grid--coverage { max-width: 760px; margin: 0 auto; width: 100%; }
+.card--coverage h3 { margin-top: 0.75rem; font-size: 1.3rem; }
+.card--coverage .status { margin-top: 0; }
+
+/* Etiquetas de ciudad sobre el globo (las posiciona script.js) */
+.globe-labels {
+  position: fixed;
+  inset: 0;
+  z-index: 60; /* sobre la escena, bajo la navegación */
+  pointer-events: none;
+}
+.globe-label {
+  position: absolute;
+  top: 0; left: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: #d4d4d4;
+  background: rgba(14, 14, 14, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  padding: 0.15em 0.7em;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  will-change: transform;
+}
+.globe-label--sede {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.6);
+  font-weight: 600;
+}
+
+.contact__details {
+  margin-top: 2rem;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+  line-height: 2;
+}
+
+.footer__note {
+  margin-top: 4rem;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  line-height: 1.8;
+}
+
+/* Botón flotante de WhatsApp */
+.whatsapp-float {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 150;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 24px rgba(37, 211, 102, 0.45);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.whatsapp-float:hover {
+  transform: scale(1.08);
+  box-shadow: 0 10px 32px rgba(37, 211, 102, 0.6);
+}
+
+/* ── Rejillas (1 col móvil → varias en pantallas grandes) ── */
+.grid { display: grid; gap: 1.25rem; grid-template-columns: 1fr; }
+
+/* ── Tarjetas de vidrio ── */
+.card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  text-align: left;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: border-color 0.25s, box-shadow 0.25s;
+  transform-style: preserve-3d; /* para el efecto de inclinación 3D */
+  will-change: transform;
+}
+.card:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5), 0 0 32px rgba(255, 255, 255, 0.06);
+}
+.card__icon {
+  font-size: 1.6rem;
+  color: var(--accent-2);
+  margin-bottom: 0.9rem;
+  transition: color 0.8s ease;
+}
+.card h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+.card p { color: var(--text-dim); font-size: 0.95rem; }
+
+/* Tarjetas de proyecto */
+.card--project { padding: 0; overflow: hidden; }
+.card--project h3, .card--project p, .card--project .tags, .card--project .status { margin-left: 1.5rem; margin-right: 1.5rem; padding: 0; }
+.card--project h3 { margin-top: 0.75rem; }
+.card--project .tags { margin-top: 1rem; margin-bottom: 1.5rem; }
+
+/* Estado del proyecto (funcional / en desarrollo / propuesta) */
+.status {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.3em 0.9em;
+  border-radius: 999px;
+  margin-top: 1.25rem;
+}
+.status--live { background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.85); color: #ffffff; }
+.status--dev { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.45); color: #d4d4d4; }
+.status--proposal { background: transparent; border: 1px solid rgba(255, 255, 255, 0.28); color: #a3a3a3; }
+.card__thumb {
+  height: 160px;
+  background: var(--thumb, linear-gradient(135deg, #3a3a3a, #141414));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tag {
+  font-size: 0.75rem;
+  padding: 0.25em 0.9em;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #d4d4d4;
+}
+
+/* ── Aparición con profundidad: los paneles emergen
+     desde "atrás" (escala + desenfoque) al llegar ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px) scale(0.96);
+  filter: blur(6px);
+  transition: opacity 0.8s ease, transform 0.8s ease, filter 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE — pantallas medianas y grandes
+   ═══════════════════════════════════════════ */
+
+/* Tablet: 2 columnas */
+@media (min-width: 640px) {
+  .grid--services { grid-template-columns: repeat(2, 1fr); }
+  .grid--projects { grid-template-columns: repeat(2, 1fr); }
+  .grid--tech { grid-template-columns: repeat(2, 1fr); }
+  .grid--diff { grid-template-columns: repeat(3, 1fr); }
+  .grid--coverage { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Escritorio: rejillas completas */
+@media (min-width: 960px) {
+  .grid--services { grid-template-columns: repeat(3, 1fr); }
+  .grid--projects { grid-template-columns: repeat(2, 1fr); }
+  .grid--tech { grid-template-columns: repeat(3, 1fr); }
+
+  /* Cobertura flanqueada: tarjetas a los lados, globo protagonista en el centro */
+  .panel--globe .panel__content {
+    display: grid;
+    grid-template-areas:
+      "head head head"
+      "mx globe latam";
+    grid-template-columns: minmax(220px, 300px) 1fr minmax(220px, 300px);
+    grid-template-rows: auto 1fr;
+    align-items: center;
+    gap: 2rem;
+  }
+  .panel--globe .section__head { grid-area: head; }
+  .globe__spacer { grid-area: globe; min-height: 0; }
+  /* el contenedor de la rejilla se disuelve: las tarjetas pasan a ser hijas del grid */
+  .grid--coverage { display: contents; }
+  .card--coverage[data-globe-focus="mx"] { grid-area: mx; }
+  .card--coverage[data-globe-focus="latam"] { grid-area: latam; }
+}
+
+/* Móvil: menú hamburguesa desplegable */
+@media (max-width: 639px) {
+  .nav__toggle { display: flex; }
+  .nav__links {
+    position: fixed;
+    top: calc(var(--nav-h) + 3px);
+    left: 0; right: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 2rem 1.25rem;
+    background: rgba(10, 10, 20, 0.95);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transform: translateY(-130%);
+    transition: transform 0.35s ease;
+    z-index: -1; /* debajo de la barra, se desliza desde detrás */
+  }
+  .nav__links.open { transform: translateY(0); }
+  .nav__links a { font-size: 1.1rem; }
+}
+
+/* Accesibilidad: respetar la preferencia de menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; filter: none; }
+}

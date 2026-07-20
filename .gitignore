@@ -1,0 +1,10 @@
+# Material de referencia local (capturas, borradores) — no forma parte del sitio
+ubicacion/
+
+# Configuración local de herramientas
+.claude/
+
+# Archivos del sistema operativo
+Thumbs.db
+desktop.ini
+.DS_Store

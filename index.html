@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multifuncional León — Soluciones digitales y software</title>
+  <meta name="description" content="Multifuncional León — Desarrollo web, sistemas a medida, automatización con IA, redes y asesoría tecnológica en Cancún, Quintana Roo, México.">
+
+  <!-- Metadatos para compartir en redes sociales -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Multifuncional León — Soluciones digitales y software">
+  <meta property="og:description" content="Desarrollo web, sistemas a medida, automatización con IA, redes y asesoría tecnológica en Cancún, Q.Roo.">
+  <meta property="og:image" content="assets/logo.png">
+
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Escena 3D de fondo: la cámara viaja hacia adelante al hacer scroll -->
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <!-- Barra de progreso del viaje -->
+  <div class="progress" aria-hidden="true"><div class="progress__bar" id="progressBar"></div></div>
+
+  <!-- Navegación -->
+  <header class="nav">
+    <a href="#inicio" class="nav__logo" aria-label="Multifuncional León — inicio">
+      <img src="assets/logo.png" alt="Multifuncional León" class="nav__logo-img">
+      <span>LEÓN<span class="accent">.</span></span>
+    </a>
+    <nav class="nav__links">
+      <a href="#sobre-nosotros">Nosotros</a>
+      <a href="#cobertura">Cobertura</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#tecnologias">Tecnologías</a>
+      <a href="#clientes">Clientes</a>
+      <a href="#contacto" class="btn btn--small">Contacto</a>
+    </nav>
+    <button class="nav__toggle" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <!-- ══════════ 1 · INICIO (índigo) ══════════ -->
+    <section id="inicio" class="panel">
+      <div class="panel__content reveal">
+        <p class="eyebrow">Multifuncional León — Cancún, Q.Roo</p>
+        <h1 class="hero__title">
+          Desarrollo web, software y<br>
+          asesoría <span class="gradient-text">tecnológica</span><br>
+          para negocios
+        </h1>
+        <p class="hero__subtitle">
+          Soluciones digitales prácticas y funcionales — presenciales en Cancún,
+          remotas en todo México y Latinoamérica.
+        </p>
+        <div class="hero__actions">
+          <a href="https://wa.me/529982314778" target="_blank" rel="noopener noreferrer" class="btn btn--primary">Contactar por WhatsApp</a>
+          <a href="#proyectos" class="btn btn--ghost">Ver proyectos</a>
+        </div>
+        <div class="hero__badges" role="list" aria-label="Áreas de especialización">
+          <span class="badge" role="listitem">📍 Cancún Q.Roo</span>
+          <span class="badge" role="listitem">Desarrollo web</span>
+          <span class="badge" role="listitem">Software a medida</span>
+          <span class="badge" role="listitem">Redes y soporte</span>
+          <span class="badge" role="listitem">Automatización con IA</span>
+          <span class="badge" role="listitem">Ciberseguridad esencial</span>
+        </div>
+        <p class="hero__hint">Desplázate para avanzar ↓</p>
+      </div>
+    </section>
+
+    <!-- ══════════ 2 · SOBRE NOSOTROS (cian) ══════════ -->
+    <section id="sobre-nosotros" class="panel">
+      <div class="panel__content panel__content--wide">
+        <div class="section__head reveal">
+          <p class="eyebrow">Sobre nosotros</p>
+          <h2 class="section__title">Acerca de Multifuncional León</h2>
+        </div>
+        <div class="about reveal">
+          <p class="about__text">
+            En Multifuncional León desarrollamos soluciones tecnológicas prácticas y
+            funcionales para negocios, emprendedores y profesionales. Nacimos en Cancún,
+            Quintana Roo, con el objetivo de hacer la tecnología accesible, útil y
+            orientada a resultados reales.
+          </p>
+          <p class="about__text">
+            Combinamos experiencia técnica en campo —redes, soporte, hardware e
+            infraestructura— con desarrollo web, automatización con IA y sistemas
+            administrativos a medida. No nos limitamos a escribir código: entendemos el
+            problema, proponemos la solución y la ejecutamos.
+          </p>
+          <blockquote class="about__quote">"No vendemos tecnología. Construimos resultados."</blockquote>
+        </div>
+        <div class="grid grid--diff">
+          <article class="card tilt reveal">
+            <div class="card__icon">01</div>
+            <h3>Experiencia técnica real</h3>
+            <p>Años de trabajo en campo: desde redes y hardware hasta desarrollo de software. No aprendo en tu proyecto — ya sé lo que hago.</p>
+          </article>
+          <article class="card tilt reveal">
+            <div class="card__icon">02</div>
+            <h3>Enfoque práctico para negocios</h3>
+            <p>Entiendo que necesitas resultados, no teoría. Cada solución está pensada para resolver un problema real y generar valor concreto.</p>
+          </article>
+          <article class="card tilt reveal">
+            <div class="card__icon">03</div>
+            <h3>Soluciones digitales claras</h3>
+            <p>Comunicación directa, presupuestos transparentes y entregas que funcionan. Sin promesas vacías ni jerga técnica innecesaria.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 3 · DÓNDE OPERAMOS (azul océano) ══════════
+         El globo terráqueo 3D vive en la escena de fondo (script.js);
+         este panel deja el centro despejado para verlo y poder girarlo -->
+    <section id="cobertura" class="panel panel--globe">
+      <div class="panel__content panel__content--wide">
+        <div class="section__head reveal">
+          <p class="eyebrow">Dónde operamos</p>
+          <h2 class="section__title">Servicios presenciales y remotos</h2>
+          <p class="globe__hint">Arrastra el mundo para girarlo</p>
+        </div>
+        <div class="globe__spacer" aria-hidden="true"></div>
+        <div class="grid grid--coverage">
+          <!-- Al pasar el cursor, el globo gira hacia la región indicada en data-lat/lon -->
+          <article class="card card--coverage reveal" data-globe-focus="mx" data-lat="20.8" data-lon="-88.3">
+            <span class="status status--live">Sede principal</span>
+            <h3>México</h3>
+            <p>Servicios presenciales en Cancún y zona metropolitana, con presencia en la península de Yucatán.</p>
+          </article>
+          <article class="card card--coverage reveal" data-globe-focus="latam" data-lat="-23" data-lon="-74">
+            <span class="status status--dev">Servicios remotos</span>
+            <h3>Latinoamérica</h3>
+            <p>Desarrollo, automatización, asesoría y soporte remoto para clientes en toda la región.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 4 · SERVICIOS (esmeralda) ══════════ -->
+    <section id="servicios" class="panel">
+      <div class="panel__content panel__content--wide">
+        <div class="section__head reveal">
+          <p class="eyebrow">Servicios</p>
+          <h2 class="section__title">Lo que puedo hacer por ti y tu negocio</h2>
+        </div>
+        <div class="grid grid--services">
+          <article class="card tilt reveal">
+            <div class="card__icon">01</div>
+            <h3>Desarrollo web</h3>
+            <p>Sitios web profesionales, landing pages y aplicaciones web optimizadas para rendimiento, SEO y conversión.</p>
+          </article>
+          <article class="card tilt reveal">
+            <div class="card__icon">02</div>
+            <h3>Sistemas a medida</h3>
+            <p>Software personalizado para gestión de negocios, inventarios, reservas y procesos internos a la medida de tu operación.</p>
+          </article>
+          <article class="card tilt reveal">
+            <div class="card__icon">03</div>
+            <h3>Automatización con IA</h3>
+            <p>Chatbots, generación automática de documentos, flujos de trabajo e integración de inteligencia artificial en tu negocio.</p>
+          </article>
+          <article class="card tilt reveal">
+            <div class="card__icon">04</div>
+            <h3>Asesoría en programación</h3>
+            <p>Mentoría técnica, revisión de código y orientación de proyectos para estudiantes, equipos y profesionales independientes.</p>
+          </article>
+          <article class="card tilt reveal">
+            <div class="card__icon">05</div>
+            <h3>Redes y soporte técnico</h3>
+            <p>Diagnóstico y configuración de redes, mantenimiento de equipos y soporte técnico presencial en Cancún y zona metropolitana.</p>
+          </article>
+          <article class="card tilt reveal">
+            <div class="card__icon">06</div>
+            <h3>Ciberseguridad esencial</h3>
+            <p>Auditorías básicas, buenas prácticas de seguridad y protección para pequeños negocios, sitios web y sistemas internos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 5 · PROYECTOS (magenta) ══════════ -->
+    <section id="proyectos" class="panel">
+      <div class="panel__content panel__content--wide">
+        <div class="section__head reveal">
+          <p class="eyebrow">Proyectos</p>
+          <h2 class="section__title">Soluciones reales que he construido</h2>
+        </div>
+        <div class="grid grid--projects">
+
+          <article class="card card--project tilt reveal">
+            <div class="card__thumb" style="--thumb: linear-gradient(135deg, #3a3a3a, #141414)">
+              <span>Reservas turísticas</span>
+            </div>
+            <span class="status status--dev">MVP en desarrollo</span>
+            <h3>Plataforma de reservas para tours turísticos</h3>
+            <p>Sistema completo de gestión y reservas online para empresas de turismo en Cancún. Incluye dashboard administrativo, control de disponibilidad y pasarela de pagos.</p>
+            <div class="tags">
+              <span class="tag">React</span>
+              <span class="tag">Next.js</span>
+              <span class="tag">Supabase</span>
+            </div>
+          </article>
+
+          <article class="card card--project tilt reveal">
+            <div class="card__thumb" style="--thumb: linear-gradient(135deg, #1a1a1a, #454545)">
+              <span>Inventario</span>
+            </div>
+            <span class="status status--live">Funcional</span>
+            <h3>Sistema de control de inventario</h3>
+            <p>Aplicación web para gestión de inventario en tiempo real con reportes, alertas de stock bajo y control de entradas y salidas para negocios.</p>
+            <div class="tags">
+              <span class="tag">JavaScript</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">Supabase</span>
+            </div>
+          </article>
+
+          <article class="card card--project tilt reveal">
+            <div class="card__thumb" style="--thumb: linear-gradient(135deg, #2e2e2e, #101010)">
+              <span>Ligas de fútbol</span>
+            </div>
+            <span class="status status--live">Funcional</span>
+            <h3>Plataforma para ligas de fútbol</h3>
+            <p>Dashboard completo para administración de ligas amateur: equipos, jugadores, marcadores, estadísticas y calendario de partidos en tiempo real.</p>
+            <div class="tags">
+              <span class="tag">Web app</span>
+              <span class="tag">Dashboard</span>
+              <span class="tag">Real-time</span>
+            </div>
+          </article>
+
+          <article class="card card--project tilt reveal">
+            <div class="card__thumb" style="--thumb: linear-gradient(135deg, #101010, #3a3a3a)">
+              <span>AutoDocumentsFast</span>
+            </div>
+            <span class="status status--proposal">Propuesta comercial</span>
+            <h3>AutoDocumentsFast</h3>
+            <p>Sistema de automatización documental con IA: generación de contratos, reportes, facturas y documentos personalizados desde plantillas con llenado automático.</p>
+            <div class="tags">
+              <span class="tag">Automatización</span>
+              <span class="tag">IA</span>
+              <span class="tag">Documentos</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 6 · TECNOLOGÍAS (púrpura) ══════════ -->
+    <section id="tecnologias" class="panel">
+      <div class="panel__content panel__content--wide">
+        <div class="section__head reveal">
+          <p class="eyebrow">Tecnologías</p>
+          <h2 class="section__title">Herramientas con las que trabajo</h2>
+        </div>
+        <div class="grid grid--tech">
+          <article class="card tilt reveal">
+            <h3>Desarrollo web</h3>
+            <div class="tags">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+              <span class="tag">React</span><span class="tag">Next.js</span><span class="tag">Node.js</span><span class="tag">Vite</span>
+            </div>
+          </article>
+          <article class="card tilt reveal">
+            <h3>Bases de datos</h3>
+            <div class="tags">
+              <span class="tag">PostgreSQL</span><span class="tag">MySQL</span>
+              <span class="tag">MariaDB</span><span class="tag">Supabase</span>
+            </div>
+          </article>
+          <article class="card tilt reveal">
+            <h3>Herramientas</h3>
+            <div class="tags">
+              <span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Vercel</span>
+              <span class="tag">Netlify</span><span class="tag">VS Code</span><span class="tag">IA Tools</span>
+            </div>
+          </article>
+          <article class="card tilt reveal">
+            <h3>Redes y soporte</h3>
+            <div class="tags">
+              <span class="tag">Windows</span><span class="tag">Linux</span><span class="tag">Nmap</span>
+              <span class="tag">Wireshark</span><span class="tag">GNS3</span><span class="tag">Packet Tracer</span>
+            </div>
+          </article>
+          <article class="card tilt reveal">
+            <h3>Automatización e IA</h3>
+            <div class="tags">
+              <span class="tag">Chatbots</span><span class="tag">Generación de documentos</span><span class="tag">Integración IA</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 7 · ¿A QUIÉN AYUDO? (turquesa) ══════════ -->
+    <section id="clientes" class="panel">
+      <div class="panel__content panel__content--wide">
+        <div class="section__head reveal">
+          <p class="eyebrow">¿A quién ayudo?</p>
+          <h2 class="section__title">Trabajo con personas que necesitan tecnología real y funcional</h2>
+        </div>
+        <div class="grid grid--services">
+          <article class="card tilt reveal">
+            <h3>Negocios pequeños</h3>
+            <p>Tiendas, restaurantes y empresas locales que quieren presencia digital o herramientas para mejorar su operación diaria.</p>
+          </article>
+          <article class="card tilt reveal">
+            <h3>Emprendedores</h3>
+            <p>Personas con ideas de negocio que necesitan un MVP, landing page o sistema para arrancar su proyecto con el pie derecho.</p>
+          </article>
+          <article class="card tilt reveal">
+            <h3>Estudiantes</h3>
+            <p>Estudiantes de TI o carreras afines que necesitan asesoría, revisión de proyectos o aprendizaje técnico guiado.</p>
+          </article>
+          <article class="card tilt reveal">
+            <h3>Profesionales independientes</h3>
+            <p>Freelancers, consultores y profesionales que necesitan portafolios, sistemas de gestión o automatizaciones para su trabajo.</p>
+          </article>
+          <article class="card tilt reveal">
+            <h3>Negocios con gestión manual</h3>
+            <p>Empresas que llevan su inventario, citas o pedidos en papel o Excel y quieren digitalizarse sin complicaciones.</p>
+          </article>
+          <article class="card tilt reveal">
+            <h3>Personas con dudas técnicas</h3>
+            <p>Cualquiera que tenga una pregunta técnica sin resolver: sobre su equipo, red, software o proyecto digital en proceso.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ 8 · CONTACTO (ámbar) ══════════ -->
+    <section id="contacto" class="panel">
+      <div class="panel__content reveal">
+        <p class="eyebrow">Contacto</p>
+        <h2 class="section__title">Hablemos</h2>
+        <p class="contact__text">
+          ¿Tienes un proyecto en mente? Cuéntame y lo hacemos realidad.<br>
+          Disponible para proyectos freelance, asesorías y colaboraciones.
+        </p>
+        <div class="hero__actions">
+          <a href="https://wa.me/529982314778" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--big">Contactar por WhatsApp</a>
+        </div>
+        <div class="contact__socials">
+          <a href="mailto:juan-deuscristiano@outlook.es" aria-label="Enviar correo">Correo</a>
+          <a href="https://github.com/juan-shmonk" target="_blank" rel="noopener noreferrer" aria-label="Ver perfil en GitHub">GitHub</a>
+          <!-- LINKEDIN_URL: sustituye # por tu perfil real -->
+          <a href="#" aria-label="Ver perfil en LinkedIn">LinkedIn</a>
+        </div>
+        <div class="contact__details">
+          <p>📍 Cancún, Quintana Roo, México</p>
+          <p>📞 998 231 4778</p>
+        </div>
+        <p class="footer__note">
+          Multifuncional León — "No vendo tecnología, construyo resultados"<br>
+          © 2026 Multifuncional León. Todos los derechos reservados.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a href="https://wa.me/529982314778"
+     class="whatsapp-float"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Abrir chat de WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </a>
+
+  <!-- Three.js (versión UMD, funciona abriendo el archivo directamente) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+  <!-- topojson-client: decodifica el mapa mundial para dibujar los continentes del globo -->
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
